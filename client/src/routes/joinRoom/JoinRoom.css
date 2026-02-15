@@ -1,0 +1,233 @@
+.joinBoxWrapper {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.joinBox {
+    width: min(92vw, 460px);
+    display: grid;
+    padding: 28px;
+    gap: 14px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+    background: var(--panel);
+    backdrop-filter: blur(8px);
+    animation: joinLift var(--dur-4) var(--ease-out-quint) both;
+}
+
+.joinBoxTitleWrap {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 2px;
+}
+
+.joinBoxEyebrow {
+    font-family: "Space Grotesk", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.76rem;
+    color: var(--brand-strong);
+    font-weight: 700;
+}
+
+.joinBoxTitle {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(1.35rem, 2.6vw, 1.78rem);
+    line-height: 1.15;
+}
+
+.joinBoxSubtitle {
+    color: var(--text-dim);
+    font-size: 0.93rem;
+    line-height: 1.45;
+}
+
+.joinBoxBtn {
+    padding: 12px 16px;
+    color: #171515;
+    background: linear-gradient(120deg, #f6c728, #ffd748);
+    border: 1px solid #dfb325;
+    outline: none;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: transform var(--dur-2) var(--ease-standard), box-shadow var(--dur-2) var(--ease-standard), filter var(--dur-2) var(--ease-standard);
+    box-shadow: 0 10px 20px rgba(214, 159, 14, 0.25);
+}
+.joinBoxBtn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.04);
+}
+
+.joinBoxBtn:active {
+    transform: translateY(1px) scale(0.995);
+}
+
+.joinBoxBtn:focus-visible,
+.joinBoxLink:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 3px rgba(246, 199, 40, 0.28);
+}
+
+.joinBoxInput {
+    padding: 12px 14px;
+    border-radius: 12px;
+    background-color: #f8fafc;
+    border: 1px solid var(--line);
+    outline: none;
+    color: var(--text-main);
+    font-size: 0.95rem;
+    transition: border-color var(--dur-2) var(--ease-standard), box-shadow var(--dur-2) var(--ease-standard), background-color var(--dur-2) var(--ease-standard);
+}
+
+.joinBoxInput::placeholder {
+    color: #8b95a8;
+}
+
+.joinBoxInput:focus {
+    border-color: #e2b72b;
+    box-shadow: 0 0 0 3px rgba(246, 199, 40, 0.2);
+    background-color: #fff;
+}
+
+.joinBoxInputWrapper {
+    width: 100%;
+    display: grid;
+    gap: 6px;
+}
+
+.joinBoxWarning {
+    min-height: 18px;
+    font-size: 0.82rem;
+    color: var(--danger);
+}
+
+.joinBoxFooter {
+    color: var(--text-dim);
+    line-height: 1.35;
+    margin-top: 4px;
+    font-size: 0.94rem;
+}
+
+.joinBoxLink {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+    color: #1d2d4d;
+    font-weight: 700;
+    transition: color var(--dur-2) var(--ease-standard);
+}
+
+.joinBoxLink:hover {
+    color: #0e1d38;
+}
+
+@keyframes joinLift {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.joinBox > * {
+    animation: fieldPop var(--dur-3) var(--ease-out-quint) both;
+}
+
+.joinBox > *:nth-child(1) { animation-delay: 50ms; }
+.joinBox > *:nth-child(2) { animation-delay: 100ms; }
+.joinBox > *:nth-child(3) { animation-delay: 140ms; }
+.joinBox > *:nth-child(4) { animation-delay: 180ms; }
+.joinBox > *:nth-child(5) { animation-delay: 220ms; }
+
+@keyframes fieldPop {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .joinBoxWrapper {
+        padding: 14px;
+        align-items: center;
+    }
+
+    .joinBox {
+        width: 100%;
+        padding: 20px 16px;
+        gap: 11px;
+        border-radius: 16px;
+    }
+
+    .joinBoxEyebrow {
+        font-size: 0.7rem;
+    }
+
+    .joinBoxTitle {
+        font-size: 1.28rem;
+        line-height: 1.18;
+    }
+
+    .joinBoxSubtitle {
+        font-size: 0.88rem;
+    }
+
+    .joinBoxInput {
+        padding: 11px 12px;
+        font-size: 0.92rem;
+    }
+
+    .joinBoxBtn {
+        width: 100%;
+        min-height: 44px;
+        font-size: 0.9rem;
+    }
+
+    .joinBoxFooter {
+        font-size: 0.89rem;
+        line-height: 1.4;
+    }
+}
+
+@media screen and (min-width: 481px) and (max-width: 990px) {
+    .joinBox {
+        width: min(78vw, 500px);
+        padding: 26px 24px;
+    }
+
+    .joinBoxTitle {
+        font-size: 1.6rem;
+    }
+}
+
+@media screen and (min-width: 1600px) {
+    .joinBoxWrapper {
+        padding: 40px;
+    }
+
+    .joinBox {
+        width: min(34vw, 560px);
+        padding: 34px;
+    }
+
+    .joinBoxTitle {
+        font-size: 1.9rem;
+    }
+
+    .joinBoxSubtitle {
+        font-size: 0.98rem;
+    }
+}
